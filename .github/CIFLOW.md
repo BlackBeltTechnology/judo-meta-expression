@@ -130,7 +130,6 @@ flowchart TD
 
 | Workflow | Purpose |
 |----------|---------|
-| `build-dependabot.yml` | Separate build pipeline for Dependabot PRs |
 | `bump-version.yml` | Automated version bumping |
 | `delete-old-draft-releases.yml` | Cleanup stale draft releases |
 | `jira-description-to-pr.yml` | Copies JIRA issue description into PR body |
