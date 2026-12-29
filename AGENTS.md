@@ -150,7 +150,7 @@ mvn clean install -P update-category-versions -f site/pom.xml
 - **JaCoCo** — code coverage
 - **SonarQube** — code quality analysis (sonar.judo.technology)
 - **Logback** (1.5.12) + **SLF4J** (2.0.16) — logging
-- **Lombok** (1.18.34) — used only in non-Tycho modules
+- **Lombok** (1.18.48) — used only in non-Tycho modules
 - **Judo Zeta** validation framework (`annotations`, `common`, `validation-core`)
 
 ### External metamodel dependencies
