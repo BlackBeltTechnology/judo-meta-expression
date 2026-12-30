@@ -54,6 +54,14 @@ The transformer SHALL accept a `JqlExpression` AST node and produce an equivalen
 - **WHEN** the transformer processes the filter
 - **THEN** `ExpressionBuildingVariableResolver` SHALL create an iterator variable `i` scoped to the filter predicate and resolve references to `i` within that scope
 
+#### Scenario: self in a lambda
+- **WHEN** a lambda uses `self`, i.e. `self.balls!filter(b | b.color == self.color)`, in any scope mode
+- **THEN** it SHALL resolve to the owner of the expression
+
+#### Scenario: Other outer variable in a lambda
+- **WHEN** a lambda uses the variable of an outer lambda and only the current lambda scope is resolved
+- **THEN** the expression SHALL be rejected
+
 ### Requirement: Function transformers SHALL handle all JQL built-in functions
 
 Each JQL built-in function SHALL have a corresponding function transformer that produces the correct Expression metamodel representation.

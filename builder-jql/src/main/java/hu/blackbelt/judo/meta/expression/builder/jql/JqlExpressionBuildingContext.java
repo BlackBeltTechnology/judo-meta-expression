@@ -85,7 +85,8 @@ public class JqlExpressionBuildingContext<TO> implements ExpressionBuildingVaria
         if (name == null || name.isEmpty()) return Optional.empty();
 
         Stream<Variable> variablesInScope;
-        if (resolveOnlyCurrentLambdaScope()) {
+        // self is the owner of the expression, it is visible in every lambda
+        if (resolveOnlyCurrentLambdaScope() && !JqlExpressionBuilder.SELF_NAME.equals(name)) {
             variablesInScope = variableScope().stream();
         } else {
             variablesInScope = lambdaScopes.stream().flatMap(Deque::stream);
