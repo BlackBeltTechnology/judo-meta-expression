@@ -108,8 +108,8 @@
         <pax-exam-version>4.13.5</pax-exam-version>
 
         <judo-meta-jql-version>1.0.4.20261229_215947_1339e033_develop</judo-meta-jql-version>
-        <judo-meta-measure-version>1.0.2.20261229_221209_4780dc54_develop</judo-meta-measure-version>
-        <judo-zeta-version>1.0.0.20261229_220337_97429e7e_develop</judo-zeta-version>
+        <judo-meta-measure-version>1.0.2.20261230_011353_812899a3_develop</judo-meta-measure-version>
+        <judo-zeta-version>1.0.0.20261229_235228_bff95709_develop</judo-zeta-version>
 
         <!-- Define overridable properties for tycho-surefire-plugin -->
 <!--        <platformSystemProperties />-->
