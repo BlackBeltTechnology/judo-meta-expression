@@ -42,8 +42,6 @@ import java.util.stream.Stream;
 
 public class ExpressionEvaluator {
 
-    private static final String SELF_NAME = "self";
-
     private static final Logger log = org.slf4j.LoggerFactory.getLogger(ExpressionEvaluator.class);
     private final Set<Expression> allExpressions = new HashSet<>();
 
@@ -189,14 +187,6 @@ public class ExpressionEvaluator {
             return variables;
         } else {
             final Set<Variable> variables = new HashSet<>();
-
-            // self is the owner of the expression, it is visible in every lambda
-            getExpressionTerms(expression).stream()
-                    .filter(e -> e instanceof ObjectVariableReference)
-                    .map(e -> ((ObjectVariableReference) e).getVariable())
-                    .filter(v -> v instanceof Instance && SELF_NAME.equals(((Instance) v).getName()))
-                    .map(v -> (Variable) v)
-                    .forEach(variables::add);
 
             Expression expr = lambdaContainers.get(expression);
 
