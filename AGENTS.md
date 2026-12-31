@@ -88,7 +88,7 @@ order — `model` produces the artifact every other module consumes.
 | `builder-jql` | `…expression.builder.jql`, `eclipse-plugin` | The JQL front end. `ExpressionTransformer` walks a `judo-meta-jql` AST and emits Expression metamodel instances, dispatching through per-category function transformers (41 `*Transformer` classes under `function/collection`, `function/temporal`, `function/string`, `function/numeric`, `function/object`, `function/variable`, plus `operation/`, `constant/`, `expression/`). `ExpressionBuildingVariableResolver` supplies lambda/variable scoping during the walk and `ExpressionMeasureProvider` supplies measure resolution. |
 | `model-test` | `…expression.model.test`, `jar` | JUnit 5 proof that the runtime behaves, run against the published API rather than internals: `ExpressionValidatorTest`, the per-subpackage `validation/mock/*ValidationTest` suites built on `MockModelAdapter`, `MeasureAdapterTest` / `MeasureChangeAdapterTest` over `DummyMeasureProvider`, and `ExpressionValidationPerformanceTest`. `MinimalExpressionFactory` and `ExpressionModelForTest` construct fixtures. |
 | `osgi` | `…expression.osgi`, `bundle` (Felix) | Repackages `model` for non-Eclipse OSGi containers. The bundle plugin embeds `../model/model` as `meta/expression` and `../model/src/main/epsilon/validations` as `validations`, and ships `ExpressionModelBundleTracker`, which discovers bundles carrying an `Expression-Models` manifest header and registers their models as OSGi services. |
-| `osgi-itest` | `…expression.osgi.itest`, `jar` | Pax Exam integration tests that boot an Apache Karaf 4.4.7 container and assert the bundle actually resolves there — `ExpressionBundleITest` checks bundle activation and service registration, the check unit tests structurally cannot make. |
+| `osgi-itest` | `…expression.osgi.itest`, `jar` | Pax Exam integration tests that boot an Apache Karaf 4.5.1 container and assert the bundle actually resolves there — `ExpressionBundleITest` checks bundle activation and service registration, the check unit tests structurally cannot make. |
 | `feature-model` | `…expression.feature`, `eclipse-feature` | Installable Eclipse feature wrapping the core `model` plugin. Pure descriptor module — no sources. |
 | `feature-builder-jql` | `…expression.builder.jql.feature`, `eclipse-feature` | Installable Eclipse feature wrapping the `builder-jql` plugin. Pure descriptor module — no sources. |
 | `feature-adapter-measure` | `…expression.adapter.measure.feature`, `eclipse-feature` | Installable Eclipse feature wrapping the `adapter-measure` plugin. Pure descriptor module — no sources. |
@@ -146,7 +146,7 @@ mvn clean install -P update-category-versions -f site/pom.xml
 - **Maven** 3.9.9+ with Maven Wrapper (`mvnw`)
 - **JUnit 5** (Jupiter) — unit testing
 - **Mockito** — mocking in tests
-- **PAX Exam** (4.13.5) + **Apache Karaf** (4.4.7) — OSGi integration testing
+- **PAX Exam** (4.13.5) + **Apache Karaf** (4.5.1) — OSGi integration testing
 - **JaCoCo** — code coverage
 - **SonarQube** — code quality analysis (sonar.judo.technology)
 - **Logback** (1.5.12) + **SLF4J** (2.0.16) — logging
